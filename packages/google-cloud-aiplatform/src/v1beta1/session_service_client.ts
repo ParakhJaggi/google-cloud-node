@@ -1122,8 +1122,9 @@ export class SessionServiceClient {
  *   Supported fields:
  *      * `display_name`
  *      * `user_id`
+ *      * `labels`
  *
- *   Example: `display_name="abc"`, `user_id="123"`.
+ *   Example: `display_name="abc"`, `user_id="123"`, `labels.key="value"`.
  * @param {string} [request.orderBy]
  *   Optional. A comma-separated list of fields to order by, sorted in ascending
  *   order. Use "desc" after a field name for descending. Supported fields:
@@ -1242,8 +1243,9 @@ export class SessionServiceClient {
  *   Supported fields:
  *      * `display_name`
  *      * `user_id`
+ *      * `labels`
  *
- *   Example: `display_name="abc"`, `user_id="123"`.
+ *   Example: `display_name="abc"`, `user_id="123"`, `labels.key="value"`.
  * @param {string} [request.orderBy]
  *   Optional. A comma-separated list of fields to order by, sorted in ascending
  *   order. Use "desc" after a field name for descending. Supported fields:
@@ -1311,8 +1313,9 @@ export class SessionServiceClient {
  *   Supported fields:
  *      * `display_name`
  *      * `user_id`
+ *      * `labels`
  *
- *   Example: `display_name="abc"`, `user_id="123"`.
+ *   Example: `display_name="abc"`, `user_id="123"`, `labels.key="value"`.
  * @param {string} [request.orderBy]
  *   Optional. A comma-separated list of fields to order by, sorted in ascending
  *   order. Use "desc" after a field name for descending. Supported fields:
