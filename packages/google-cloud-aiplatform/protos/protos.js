@@ -742061,6 +742061,7 @@
                              * @property {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.IInlineSource|null} [inlineSource] SourceCodeSpec inlineSource
                              * @property {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.IDeveloperConnectSource|null} [developerConnectSource] SourceCodeSpec developerConnectSource
                              * @property {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.IPythonSpec|null} [pythonSpec] SourceCodeSpec pythonSpec
+                             * @property {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.IImageSpec|null} [imageSpec] SourceCodeSpec imageSpec
                              */
     
                             /**
@@ -742102,6 +742103,14 @@
                              */
                             SourceCodeSpec.prototype.pythonSpec = null;
     
+                            /**
+                             * SourceCodeSpec imageSpec.
+                             * @member {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.IImageSpec|null|undefined} imageSpec
+                             * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec
+                             * @instance
+                             */
+                            SourceCodeSpec.prototype.imageSpec = null;
+    
                             // OneOf field names bound to virtual getters and setters
                             var $oneOfFields;
     
@@ -742118,12 +742127,12 @@
     
                             /**
                              * SourceCodeSpec languageSpec.
-                             * @member {"pythonSpec"|undefined} languageSpec
+                             * @member {"pythonSpec"|"imageSpec"|undefined} languageSpec
                              * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec
                              * @instance
                              */
                             Object.defineProperty(SourceCodeSpec.prototype, "languageSpec", {
-                                get: $util.oneOfGetter($oneOfFields = ["pythonSpec"]),
+                                get: $util.oneOfGetter($oneOfFields = ["pythonSpec", "imageSpec"]),
                                 set: $util.oneOfSetter($oneOfFields)
                             });
     
@@ -742157,6 +742166,8 @@
                                     $root.google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.PythonSpec.encode(message.pythonSpec, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
                                 if (message.developerConnectSource != null && Object.hasOwnProperty.call(message, "developerConnectSource"))
                                     $root.google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.DeveloperConnectSource.encode(message.developerConnectSource, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                                if (message.imageSpec != null && Object.hasOwnProperty.call(message, "imageSpec"))
+                                    $root.google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec.encode(message.imageSpec, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
                                 return writer;
                             };
     
@@ -742203,6 +742214,10 @@
                                         }
                                     case 2: {
                                             message.pythonSpec = $root.google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.PythonSpec.decode(reader, reader.uint32());
+                                            break;
+                                        }
+                                    case 5: {
+                                            message.imageSpec = $root.google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec.decode(reader, reader.uint32());
                                             break;
                                         }
                                     default:
@@ -742267,6 +742282,16 @@
                                             return "pythonSpec." + error;
                                     }
                                 }
+                                if (message.imageSpec != null && message.hasOwnProperty("imageSpec")) {
+                                    if (properties.languageSpec === 1)
+                                        return "languageSpec: multiple values";
+                                    properties.languageSpec = 1;
+                                    {
+                                        var error = $root.google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec.verify(message.imageSpec);
+                                        if (error)
+                                            return "imageSpec." + error;
+                                    }
+                                }
                                 return null;
                             };
     
@@ -742296,6 +742321,11 @@
                                     if (typeof object.pythonSpec !== "object")
                                         throw TypeError(".google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.pythonSpec: object expected");
                                     message.pythonSpec = $root.google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.PythonSpec.fromObject(object.pythonSpec);
+                                }
+                                if (object.imageSpec != null) {
+                                    if (typeof object.imageSpec !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.imageSpec: object expected");
+                                    message.imageSpec = $root.google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec.fromObject(object.imageSpec);
                                 }
                                 return message;
                             };
@@ -742327,6 +742357,11 @@
                                     object.developerConnectSource = $root.google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.DeveloperConnectSource.toObject(message.developerConnectSource, options);
                                     if (options.oneofs)
                                         object.source = "developerConnectSource";
+                                }
+                                if (message.imageSpec != null && message.hasOwnProperty("imageSpec")) {
+                                    object.imageSpec = $root.google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec.toObject(message.imageSpec, options);
+                                    if (options.oneofs)
+                                        object.languageSpec = "imageSpec";
                                 }
                                 return object;
                             };
@@ -742569,6 +742604,246 @@
                                 };
     
                                 return InlineSource;
+                            })();
+    
+                            SourceCodeSpec.ImageSpec = (function() {
+    
+                                /**
+                                 * Properties of an ImageSpec.
+                                 * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec
+                                 * @interface IImageSpec
+                                 * @property {Object.<string,string>|null} [buildArgs] ImageSpec buildArgs
+                                 */
+    
+                                /**
+                                 * Constructs a new ImageSpec.
+                                 * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec
+                                 * @classdesc Represents an ImageSpec.
+                                 * @implements IImageSpec
+                                 * @constructor
+                                 * @param {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.IImageSpec=} [properties] Properties to set
+                                 */
+                                function ImageSpec(properties) {
+                                    this.buildArgs = {};
+                                    if (properties)
+                                        for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                            if (properties[keys[i]] != null)
+                                                this[keys[i]] = properties[keys[i]];
+                                }
+    
+                                /**
+                                 * ImageSpec buildArgs.
+                                 * @member {Object.<string,string>} buildArgs
+                                 * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec
+                                 * @instance
+                                 */
+                                ImageSpec.prototype.buildArgs = $util.emptyObject;
+    
+                                /**
+                                 * Creates a new ImageSpec instance using the specified properties.
+                                 * @function create
+                                 * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec
+                                 * @static
+                                 * @param {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.IImageSpec=} [properties] Properties to set
+                                 * @returns {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec} ImageSpec instance
+                                 */
+                                ImageSpec.create = function create(properties) {
+                                    return new ImageSpec(properties);
+                                };
+    
+                                /**
+                                 * Encodes the specified ImageSpec message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec.verify|verify} messages.
+                                 * @function encode
+                                 * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec
+                                 * @static
+                                 * @param {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.IImageSpec} message ImageSpec message or plain object to encode
+                                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                                 * @returns {$protobuf.Writer} Writer
+                                 */
+                                ImageSpec.encode = function encode(message, writer) {
+                                    if (!writer)
+                                        writer = $Writer.create();
+                                    if (message.buildArgs != null && Object.hasOwnProperty.call(message, "buildArgs"))
+                                        for (var keys = Object.keys(message.buildArgs), i = 0; i < keys.length; ++i)
+                                            writer.uint32(/* id 1, wireType 2 =*/10).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]).uint32(/* id 2, wireType 2 =*/18).string(message.buildArgs[keys[i]]).ldelim();
+                                    return writer;
+                                };
+    
+                                /**
+                                 * Encodes the specified ImageSpec message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec.verify|verify} messages.
+                                 * @function encodeDelimited
+                                 * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec
+                                 * @static
+                                 * @param {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.IImageSpec} message ImageSpec message or plain object to encode
+                                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                                 * @returns {$protobuf.Writer} Writer
+                                 */
+                                ImageSpec.encodeDelimited = function encodeDelimited(message, writer) {
+                                    return this.encode(message, writer).ldelim();
+                                };
+    
+                                /**
+                                 * Decodes an ImageSpec message from the specified reader or buffer.
+                                 * @function decode
+                                 * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec
+                                 * @static
+                                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                 * @param {number} [length] Message length if known beforehand
+                                 * @returns {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec} ImageSpec
+                                 * @throws {Error} If the payload is not a reader or valid buffer
+                                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                 */
+                                ImageSpec.decode = function decode(reader, length, error) {
+                                    if (!(reader instanceof $Reader))
+                                        reader = $Reader.create(reader);
+                                    var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec(), key, value;
+                                    while (reader.pos < end) {
+                                        var tag = reader.uint32();
+                                        if (tag === error)
+                                            break;
+                                        switch (tag >>> 3) {
+                                        case 1: {
+                                                if (message.buildArgs === $util.emptyObject)
+                                                    message.buildArgs = {};
+                                                var end2 = reader.uint32() + reader.pos;
+                                                key = "";
+                                                value = "";
+                                                while (reader.pos < end2) {
+                                                    var tag2 = reader.uint32();
+                                                    switch (tag2 >>> 3) {
+                                                    case 1:
+                                                        key = reader.string();
+                                                        break;
+                                                    case 2:
+                                                        value = reader.string();
+                                                        break;
+                                                    default:
+                                                        reader.skipType(tag2 & 7);
+                                                        break;
+                                                    }
+                                                }
+                                                message.buildArgs[key] = value;
+                                                break;
+                                            }
+                                        default:
+                                            reader.skipType(tag & 7);
+                                            break;
+                                        }
+                                    }
+                                    return message;
+                                };
+    
+                                /**
+                                 * Decodes an ImageSpec message from the specified reader or buffer, length delimited.
+                                 * @function decodeDelimited
+                                 * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec
+                                 * @static
+                                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                                 * @returns {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec} ImageSpec
+                                 * @throws {Error} If the payload is not a reader or valid buffer
+                                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                                 */
+                                ImageSpec.decodeDelimited = function decodeDelimited(reader) {
+                                    if (!(reader instanceof $Reader))
+                                        reader = new $Reader(reader);
+                                    return this.decode(reader, reader.uint32());
+                                };
+    
+                                /**
+                                 * Verifies an ImageSpec message.
+                                 * @function verify
+                                 * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec
+                                 * @static
+                                 * @param {Object.<string,*>} message Plain object to verify
+                                 * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                                 */
+                                ImageSpec.verify = function verify(message) {
+                                    if (typeof message !== "object" || message === null)
+                                        return "object expected";
+                                    if (message.buildArgs != null && message.hasOwnProperty("buildArgs")) {
+                                        if (!$util.isObject(message.buildArgs))
+                                            return "buildArgs: object expected";
+                                        var key = Object.keys(message.buildArgs);
+                                        for (var i = 0; i < key.length; ++i)
+                                            if (!$util.isString(message.buildArgs[key[i]]))
+                                                return "buildArgs: string{k:string} expected";
+                                    }
+                                    return null;
+                                };
+    
+                                /**
+                                 * Creates an ImageSpec message from a plain object. Also converts values to their respective internal types.
+                                 * @function fromObject
+                                 * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec
+                                 * @static
+                                 * @param {Object.<string,*>} object Plain object
+                                 * @returns {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec} ImageSpec
+                                 */
+                                ImageSpec.fromObject = function fromObject(object) {
+                                    if (object instanceof $root.google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec)
+                                        return object;
+                                    var message = new $root.google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec();
+                                    if (object.buildArgs) {
+                                        if (typeof object.buildArgs !== "object")
+                                            throw TypeError(".google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec.buildArgs: object expected");
+                                        message.buildArgs = {};
+                                        for (var keys = Object.keys(object.buildArgs), i = 0; i < keys.length; ++i)
+                                            message.buildArgs[keys[i]] = String(object.buildArgs[keys[i]]);
+                                    }
+                                    return message;
+                                };
+    
+                                /**
+                                 * Creates a plain object from an ImageSpec message. Also converts values to other types if specified.
+                                 * @function toObject
+                                 * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec
+                                 * @static
+                                 * @param {google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec} message ImageSpec
+                                 * @param {$protobuf.IConversionOptions} [options] Conversion options
+                                 * @returns {Object.<string,*>} Plain object
+                                 */
+                                ImageSpec.toObject = function toObject(message, options) {
+                                    if (!options)
+                                        options = {};
+                                    var object = {};
+                                    if (options.objects || options.defaults)
+                                        object.buildArgs = {};
+                                    var keys2;
+                                    if (message.buildArgs && (keys2 = Object.keys(message.buildArgs)).length) {
+                                        object.buildArgs = {};
+                                        for (var j = 0; j < keys2.length; ++j)
+                                            object.buildArgs[keys2[j]] = message.buildArgs[keys2[j]];
+                                    }
+                                    return object;
+                                };
+    
+                                /**
+                                 * Converts this ImageSpec to JSON.
+                                 * @function toJSON
+                                 * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec
+                                 * @instance
+                                 * @returns {Object.<string,*>} JSON object
+                                 */
+                                ImageSpec.prototype.toJSON = function toJSON() {
+                                    return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                                };
+    
+                                /**
+                                 * Gets the default type url for ImageSpec
+                                 * @function getTypeUrl
+                                 * @memberof google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec
+                                 * @static
+                                 * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                                 * @returns {string} The default type url
+                                 */
+                                ImageSpec.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                                    if (typeUrlPrefix === undefined) {
+                                        typeUrlPrefix = "type.googleapis.com";
+                                    }
+                                    return typeUrlPrefix + "/google.cloud.aiplatform.v1beta1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec";
+                                };
+    
+                                return ImageSpec;
                             })();
     
                             SourceCodeSpec.DeveloperConnectConfig = (function() {

@@ -81392,7 +81392,8 @@
                             },
                             "languageSpec": {
                               "oneof": [
-                                "pythonSpec"
+                                "pythonSpec",
+                                "imageSpec"
                               ]
                             }
                           },
@@ -81408,6 +81409,13 @@
                             "pythonSpec": {
                               "type": "PythonSpec",
                               "id": 2
+                            },
+                            "imageSpec": {
+                              "type": "ImageSpec",
+                              "id": 5,
+                              "options": {
+                                "(google.api.field_behavior)": "OPTIONAL"
+                              }
                             }
                           },
                           "nested": {
@@ -81418,6 +81426,18 @@
                                   "id": 1,
                                   "options": {
                                     "(google.api.field_behavior)": "INPUT_ONLY"
+                                  }
+                                }
+                              }
+                            },
+                            "ImageSpec": {
+                              "fields": {
+                                "buildArgs": {
+                                  "keyType": "string",
+                                  "type": "string",
+                                  "id": 1,
+                                  "options": {
+                                    "(google.api.field_behavior)": "OPTIONAL"
                                   }
                                 }
                               }
