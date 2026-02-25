@@ -120256,6 +120256,9 @@ export namespace google {
 
                         /** SourceCodeSpec pythonSpec */
                         pythonSpec?: (google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.IPythonSpec|null);
+
+                        /** SourceCodeSpec imageSpec */
+                        imageSpec?: (google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.IImageSpec|null);
                     }
 
                     /** Represents a SourceCodeSpec. */
@@ -120276,11 +120279,14 @@ export namespace google {
                         /** SourceCodeSpec pythonSpec. */
                         public pythonSpec?: (google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.IPythonSpec|null);
 
+                        /** SourceCodeSpec imageSpec. */
+                        public imageSpec?: (google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.IImageSpec|null);
+
                         /** SourceCodeSpec source. */
                         public source?: ("inlineSource"|"developerConnectSource");
 
                         /** SourceCodeSpec languageSpec. */
-                        public languageSpec?: "pythonSpec";
+                        public languageSpec?: ("pythonSpec"|"imageSpec");
 
                         /**
                          * Creates a new SourceCodeSpec instance using the specified properties.
@@ -120453,6 +120459,103 @@ export namespace google {
 
                             /**
                              * Gets the default type url for InlineSource
+                             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                             * @returns The default type url
+                             */
+                            public static getTypeUrl(typeUrlPrefix?: string): string;
+                        }
+
+                        /** Properties of an ImageSpec. */
+                        interface IImageSpec {
+
+                            /** ImageSpec buildArgs */
+                            buildArgs?: ({ [k: string]: string }|null);
+                        }
+
+                        /** Represents an ImageSpec. */
+                        class ImageSpec implements IImageSpec {
+
+                            /**
+                             * Constructs a new ImageSpec.
+                             * @param [properties] Properties to set
+                             */
+                            constructor(properties?: google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.IImageSpec);
+
+                            /** ImageSpec buildArgs. */
+                            public buildArgs: { [k: string]: string };
+
+                            /**
+                             * Creates a new ImageSpec instance using the specified properties.
+                             * @param [properties] Properties to set
+                             * @returns ImageSpec instance
+                             */
+                            public static create(properties?: google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.IImageSpec): google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec;
+
+                            /**
+                             * Encodes the specified ImageSpec message. Does not implicitly {@link google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec.verify|verify} messages.
+                             * @param message ImageSpec message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encode(message: google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.IImageSpec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Encodes the specified ImageSpec message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec.verify|verify} messages.
+                             * @param message ImageSpec message or plain object to encode
+                             * @param [writer] Writer to encode to
+                             * @returns Writer
+                             */
+                            public static encodeDelimited(message: google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.IImageSpec, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                            /**
+                             * Decodes an ImageSpec message from the specified reader or buffer.
+                             * @param reader Reader or buffer to decode from
+                             * @param [length] Message length if known beforehand
+                             * @returns ImageSpec
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec;
+
+                            /**
+                             * Decodes an ImageSpec message from the specified reader or buffer, length delimited.
+                             * @param reader Reader or buffer to decode from
+                             * @returns ImageSpec
+                             * @throws {Error} If the payload is not a reader or valid buffer
+                             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                             */
+                            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec;
+
+                            /**
+                             * Verifies an ImageSpec message.
+                             * @param message Plain object to verify
+                             * @returns `null` if valid, otherwise the reason why it is not
+                             */
+                            public static verify(message: { [k: string]: any }): (string|null);
+
+                            /**
+                             * Creates an ImageSpec message from a plain object. Also converts values to their respective internal types.
+                             * @param object Plain object
+                             * @returns ImageSpec
+                             */
+                            public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec;
+
+                            /**
+                             * Creates a plain object from an ImageSpec message. Also converts values to other types if specified.
+                             * @param message ImageSpec
+                             * @param [options] Conversion options
+                             * @returns Plain object
+                             */
+                            public static toObject(message: google.cloud.aiplatform.v1.ReasoningEngineSpec.SourceCodeSpec.ImageSpec, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                            /**
+                             * Converts this ImageSpec to JSON.
+                             * @returns JSON object
+                             */
+                            public toJSON(): { [k: string]: any };
+
+                            /**
+                             * Gets the default type url for ImageSpec
                              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
                              * @returns The default type url
                              */
