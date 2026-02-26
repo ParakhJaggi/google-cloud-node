@@ -239575,6 +239575,9 @@ export namespace google {
 
                     /** EvaluationConfig autoraterConfig */
                     autoraterConfig?: (google.cloud.aiplatform.v1beta1.IAutoraterConfig|null);
+
+                    /** EvaluationConfig inferenceGenerationConfig */
+                    inferenceGenerationConfig?: (google.cloud.aiplatform.v1beta1.IGenerationConfig|null);
                 }
 
                 /** Represents an EvaluationConfig. */
@@ -239594,6 +239597,9 @@ export namespace google {
 
                     /** EvaluationConfig autoraterConfig. */
                     public autoraterConfig?: (google.cloud.aiplatform.v1beta1.IAutoraterConfig|null);
+
+                    /** EvaluationConfig inferenceGenerationConfig. */
+                    public inferenceGenerationConfig?: (google.cloud.aiplatform.v1beta1.IGenerationConfig|null);
 
                     /**
                      * Creates a new EvaluationConfig instance using the specified properties.
@@ -239679,6 +239685,9 @@ export namespace google {
                     /** EvaluateDatasetRun operationName */
                     operationName?: (string|null);
 
+                    /** EvaluateDatasetRun evaluationRun */
+                    evaluationRun?: (string|null);
+
                     /** EvaluateDatasetRun checkpointId */
                     checkpointId?: (string|null);
 
@@ -239700,6 +239709,9 @@ export namespace google {
 
                     /** EvaluateDatasetRun operationName. */
                     public operationName: string;
+
+                    /** EvaluateDatasetRun evaluationRun. */
+                    public evaluationRun: string;
 
                     /** EvaluateDatasetRun checkpointId. */
                     public checkpointId: string;

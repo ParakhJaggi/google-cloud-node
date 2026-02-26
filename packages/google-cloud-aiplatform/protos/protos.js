@@ -592265,6 +592265,7 @@
                          * @property {Array.<google.cloud.aiplatform.v1beta1.IMetric>|null} [metrics] EvaluationConfig metrics
                          * @property {google.cloud.aiplatform.v1beta1.IOutputConfig|null} [outputConfig] EvaluationConfig outputConfig
                          * @property {google.cloud.aiplatform.v1beta1.IAutoraterConfig|null} [autoraterConfig] EvaluationConfig autoraterConfig
+                         * @property {google.cloud.aiplatform.v1beta1.IGenerationConfig|null} [inferenceGenerationConfig] EvaluationConfig inferenceGenerationConfig
                          */
     
                         /**
@@ -592308,6 +592309,14 @@
                         EvaluationConfig.prototype.autoraterConfig = null;
     
                         /**
+                         * EvaluationConfig inferenceGenerationConfig.
+                         * @member {google.cloud.aiplatform.v1beta1.IGenerationConfig|null|undefined} inferenceGenerationConfig
+                         * @memberof google.cloud.aiplatform.v1beta1.EvaluationConfig
+                         * @instance
+                         */
+                        EvaluationConfig.prototype.inferenceGenerationConfig = null;
+    
+                        /**
                          * Creates a new EvaluationConfig instance using the specified properties.
                          * @function create
                          * @memberof google.cloud.aiplatform.v1beta1.EvaluationConfig
@@ -592338,6 +592347,8 @@
                                 $root.google.cloud.aiplatform.v1beta1.OutputConfig.encode(message.outputConfig, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
                             if (message.autoraterConfig != null && Object.hasOwnProperty.call(message, "autoraterConfig"))
                                 $root.google.cloud.aiplatform.v1beta1.AutoraterConfig.encode(message.autoraterConfig, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                            if (message.inferenceGenerationConfig != null && Object.hasOwnProperty.call(message, "inferenceGenerationConfig"))
+                                $root.google.cloud.aiplatform.v1beta1.GenerationConfig.encode(message.inferenceGenerationConfig, writer.uint32(/* id 5, wireType 2 =*/42).fork()).ldelim();
                             return writer;
                         };
     
@@ -592386,6 +592397,10 @@
                                     }
                                 case 3: {
                                         message.autoraterConfig = $root.google.cloud.aiplatform.v1beta1.AutoraterConfig.decode(reader, reader.uint32());
+                                        break;
+                                    }
+                                case 5: {
+                                        message.inferenceGenerationConfig = $root.google.cloud.aiplatform.v1beta1.GenerationConfig.decode(reader, reader.uint32());
                                         break;
                                     }
                                 default:
@@ -592442,6 +592457,11 @@
                                 if (error)
                                     return "autoraterConfig." + error;
                             }
+                            if (message.inferenceGenerationConfig != null && message.hasOwnProperty("inferenceGenerationConfig")) {
+                                var error = $root.google.cloud.aiplatform.v1beta1.GenerationConfig.verify(message.inferenceGenerationConfig);
+                                if (error)
+                                    return "inferenceGenerationConfig." + error;
+                            }
                             return null;
                         };
     
@@ -592477,6 +592497,11 @@
                                     throw TypeError(".google.cloud.aiplatform.v1beta1.EvaluationConfig.autoraterConfig: object expected");
                                 message.autoraterConfig = $root.google.cloud.aiplatform.v1beta1.AutoraterConfig.fromObject(object.autoraterConfig);
                             }
+                            if (object.inferenceGenerationConfig != null) {
+                                if (typeof object.inferenceGenerationConfig !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1beta1.EvaluationConfig.inferenceGenerationConfig: object expected");
+                                message.inferenceGenerationConfig = $root.google.cloud.aiplatform.v1beta1.GenerationConfig.fromObject(object.inferenceGenerationConfig);
+                            }
                             return message;
                         };
     
@@ -592498,6 +592523,7 @@
                             if (options.defaults) {
                                 object.outputConfig = null;
                                 object.autoraterConfig = null;
+                                object.inferenceGenerationConfig = null;
                             }
                             if (message.metrics && message.metrics.length) {
                                 object.metrics = [];
@@ -592508,6 +592534,8 @@
                                 object.outputConfig = $root.google.cloud.aiplatform.v1beta1.OutputConfig.toObject(message.outputConfig, options);
                             if (message.autoraterConfig != null && message.hasOwnProperty("autoraterConfig"))
                                 object.autoraterConfig = $root.google.cloud.aiplatform.v1beta1.AutoraterConfig.toObject(message.autoraterConfig, options);
+                            if (message.inferenceGenerationConfig != null && message.hasOwnProperty("inferenceGenerationConfig"))
+                                object.inferenceGenerationConfig = $root.google.cloud.aiplatform.v1beta1.GenerationConfig.toObject(message.inferenceGenerationConfig, options);
                             return object;
                         };
     
@@ -592547,6 +592575,7 @@
                          * @memberof google.cloud.aiplatform.v1beta1
                          * @interface IEvaluateDatasetRun
                          * @property {string|null} [operationName] EvaluateDatasetRun operationName
+                         * @property {string|null} [evaluationRun] EvaluateDatasetRun evaluationRun
                          * @property {string|null} [checkpointId] EvaluateDatasetRun checkpointId
                          * @property {google.cloud.aiplatform.v1beta1.IEvaluateDatasetResponse|null} [evaluateDatasetResponse] EvaluateDatasetRun evaluateDatasetResponse
                          * @property {google.rpc.IStatus|null} [error] EvaluateDatasetRun error
@@ -592574,6 +592603,14 @@
                          * @instance
                          */
                         EvaluateDatasetRun.prototype.operationName = "";
+    
+                        /**
+                         * EvaluateDatasetRun evaluationRun.
+                         * @member {string} evaluationRun
+                         * @memberof google.cloud.aiplatform.v1beta1.EvaluateDatasetRun
+                         * @instance
+                         */
+                        EvaluateDatasetRun.prototype.evaluationRun = "";
     
                         /**
                          * EvaluateDatasetRun checkpointId.
@@ -592631,6 +592668,8 @@
                                 $root.google.cloud.aiplatform.v1beta1.EvaluateDatasetResponse.encode(message.evaluateDatasetResponse, writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
                             if (message.error != null && Object.hasOwnProperty.call(message, "error"))
                                 $root.google.rpc.Status.encode(message.error, writer.uint32(/* id 4, wireType 2 =*/34).fork()).ldelim();
+                            if (message.evaluationRun != null && Object.hasOwnProperty.call(message, "evaluationRun"))
+                                writer.uint32(/* id 5, wireType 2 =*/42).string(message.evaluationRun);
                             return writer;
                         };
     
@@ -592669,6 +592708,10 @@
                                 switch (tag >>> 3) {
                                 case 1: {
                                         message.operationName = reader.string();
+                                        break;
+                                    }
+                                case 5: {
+                                        message.evaluationRun = reader.string();
                                         break;
                                     }
                                 case 2: {
@@ -592721,6 +592764,9 @@
                             if (message.operationName != null && message.hasOwnProperty("operationName"))
                                 if (!$util.isString(message.operationName))
                                     return "operationName: string expected";
+                            if (message.evaluationRun != null && message.hasOwnProperty("evaluationRun"))
+                                if (!$util.isString(message.evaluationRun))
+                                    return "evaluationRun: string expected";
                             if (message.checkpointId != null && message.hasOwnProperty("checkpointId"))
                                 if (!$util.isString(message.checkpointId))
                                     return "checkpointId: string expected";
@@ -592751,6 +592797,8 @@
                             var message = new $root.google.cloud.aiplatform.v1beta1.EvaluateDatasetRun();
                             if (object.operationName != null)
                                 message.operationName = String(object.operationName);
+                            if (object.evaluationRun != null)
+                                message.evaluationRun = String(object.evaluationRun);
                             if (object.checkpointId != null)
                                 message.checkpointId = String(object.checkpointId);
                             if (object.evaluateDatasetResponse != null) {
@@ -592784,6 +592832,7 @@
                                 object.checkpointId = "";
                                 object.evaluateDatasetResponse = null;
                                 object.error = null;
+                                object.evaluationRun = "";
                             }
                             if (message.operationName != null && message.hasOwnProperty("operationName"))
                                 object.operationName = message.operationName;
@@ -592793,6 +592842,8 @@
                                 object.evaluateDatasetResponse = $root.google.cloud.aiplatform.v1beta1.EvaluateDatasetResponse.toObject(message.evaluateDatasetResponse, options);
                             if (message.error != null && message.hasOwnProperty("error"))
                                 object.error = $root.google.rpc.Status.toObject(message.error, options);
+                            if (message.evaluationRun != null && message.hasOwnProperty("evaluationRun"))
+                                object.evaluationRun = message.evaluationRun;
                             return object;
                         };
     
