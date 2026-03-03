@@ -328547,6 +328547,34 @@ export namespace google {
                      * @returns Promise
                      */
                     public corroborateContent(request: google.cloud.aiplatform.v1beta1.ICorroborateContentRequest): Promise<google.cloud.aiplatform.v1beta1.CorroborateContentResponse>;
+
+                    /**
+                     * Calls AskContexts.
+                     * @param request AskContextsRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and AskContextsResponse
+                     */
+                    public askContexts(request: google.cloud.aiplatform.v1beta1.IAskContextsRequest, callback: google.cloud.aiplatform.v1beta1.VertexRagService.AskContextsCallback): void;
+
+                    /**
+                     * Calls AskContexts.
+                     * @param request AskContextsRequest message or plain object
+                     * @returns Promise
+                     */
+                    public askContexts(request: google.cloud.aiplatform.v1beta1.IAskContextsRequest): Promise<google.cloud.aiplatform.v1beta1.AskContextsResponse>;
+
+                    /**
+                     * Calls AsyncRetrieveContexts.
+                     * @param request AsyncRetrieveContextsRequest message or plain object
+                     * @param callback Node-style callback called with the error, if any, and Operation
+                     */
+                    public asyncRetrieveContexts(request: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsRequest, callback: google.cloud.aiplatform.v1beta1.VertexRagService.AsyncRetrieveContextsCallback): void;
+
+                    /**
+                     * Calls AsyncRetrieveContexts.
+                     * @param request AsyncRetrieveContextsRequest message or plain object
+                     * @returns Promise
+                     */
+                    public asyncRetrieveContexts(request: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsRequest): Promise<google.longrunning.Operation>;
                 }
 
                 namespace VertexRagService {
@@ -328571,6 +328599,20 @@ export namespace google {
                      * @param [response] CorroborateContentResponse
                      */
                     type CorroborateContentCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1beta1.CorroborateContentResponse) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1beta1.VertexRagService|askContexts}.
+                     * @param error Error, if any
+                     * @param [response] AskContextsResponse
+                     */
+                    type AskContextsCallback = (error: (Error|null), response?: google.cloud.aiplatform.v1beta1.AskContextsResponse) => void;
+
+                    /**
+                     * Callback as used by {@link google.cloud.aiplatform.v1beta1.VertexRagService|asyncRetrieveContexts}.
+                     * @param error Error, if any
+                     * @param [response] Operation
+                     */
+                    type AsyncRetrieveContextsCallback = (error: (Error|null), response?: google.longrunning.Operation) => void;
                 }
 
                 /** Properties of a RagQuery. */
@@ -330338,6 +330380,521 @@ export namespace google {
 
                     /**
                      * Gets the default type url for Claim
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
+                /** Properties of an AskContextsRequest. */
+                interface IAskContextsRequest {
+
+                    /** AskContextsRequest parent */
+                    parent?: (string|null);
+
+                    /** AskContextsRequest query */
+                    query?: (google.cloud.aiplatform.v1beta1.IRagQuery|null);
+
+                    /** AskContextsRequest tools */
+                    tools?: (google.cloud.aiplatform.v1beta1.ITool[]|null);
+                }
+
+                /** Represents an AskContextsRequest. */
+                class AskContextsRequest implements IAskContextsRequest {
+
+                    /**
+                     * Constructs a new AskContextsRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IAskContextsRequest);
+
+                    /** AskContextsRequest parent. */
+                    public parent: string;
+
+                    /** AskContextsRequest query. */
+                    public query?: (google.cloud.aiplatform.v1beta1.IRagQuery|null);
+
+                    /** AskContextsRequest tools. */
+                    public tools: google.cloud.aiplatform.v1beta1.ITool[];
+
+                    /**
+                     * Creates a new AskContextsRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns AskContextsRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IAskContextsRequest): google.cloud.aiplatform.v1beta1.AskContextsRequest;
+
+                    /**
+                     * Encodes the specified AskContextsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AskContextsRequest.verify|verify} messages.
+                     * @param message AskContextsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IAskContextsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified AskContextsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AskContextsRequest.verify|verify} messages.
+                     * @param message AskContextsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IAskContextsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an AskContextsRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns AskContextsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.AskContextsRequest;
+
+                    /**
+                     * Decodes an AskContextsRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns AskContextsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.AskContextsRequest;
+
+                    /**
+                     * Verifies an AskContextsRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an AskContextsRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns AskContextsRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.AskContextsRequest;
+
+                    /**
+                     * Creates a plain object from an AskContextsRequest message. Also converts values to other types if specified.
+                     * @param message AskContextsRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.AskContextsRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this AskContextsRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for AskContextsRequest
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
+                /** Properties of an AskContextsResponse. */
+                interface IAskContextsResponse {
+
+                    /** AskContextsResponse response */
+                    response?: (string|null);
+
+                    /** AskContextsResponse contexts */
+                    contexts?: (google.cloud.aiplatform.v1beta1.IRagContexts|null);
+                }
+
+                /** Represents an AskContextsResponse. */
+                class AskContextsResponse implements IAskContextsResponse {
+
+                    /**
+                     * Constructs a new AskContextsResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IAskContextsResponse);
+
+                    /** AskContextsResponse response. */
+                    public response: string;
+
+                    /** AskContextsResponse contexts. */
+                    public contexts?: (google.cloud.aiplatform.v1beta1.IRagContexts|null);
+
+                    /**
+                     * Creates a new AskContextsResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns AskContextsResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IAskContextsResponse): google.cloud.aiplatform.v1beta1.AskContextsResponse;
+
+                    /**
+                     * Encodes the specified AskContextsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AskContextsResponse.verify|verify} messages.
+                     * @param message AskContextsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IAskContextsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified AskContextsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AskContextsResponse.verify|verify} messages.
+                     * @param message AskContextsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IAskContextsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an AskContextsResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns AskContextsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.AskContextsResponse;
+
+                    /**
+                     * Decodes an AskContextsResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns AskContextsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.AskContextsResponse;
+
+                    /**
+                     * Verifies an AskContextsResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an AskContextsResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns AskContextsResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.AskContextsResponse;
+
+                    /**
+                     * Creates a plain object from an AskContextsResponse message. Also converts values to other types if specified.
+                     * @param message AskContextsResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.AskContextsResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this AskContextsResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for AskContextsResponse
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
+                /** Properties of an AsyncRetrieveContextsRequest. */
+                interface IAsyncRetrieveContextsRequest {
+
+                    /** AsyncRetrieveContextsRequest parent */
+                    parent?: (string|null);
+
+                    /** AsyncRetrieveContextsRequest query */
+                    query?: (google.cloud.aiplatform.v1beta1.IRagQuery|null);
+
+                    /** AsyncRetrieveContextsRequest tools */
+                    tools?: (google.cloud.aiplatform.v1beta1.ITool[]|null);
+                }
+
+                /** Represents an AsyncRetrieveContextsRequest. */
+                class AsyncRetrieveContextsRequest implements IAsyncRetrieveContextsRequest {
+
+                    /**
+                     * Constructs a new AsyncRetrieveContextsRequest.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsRequest);
+
+                    /** AsyncRetrieveContextsRequest parent. */
+                    public parent: string;
+
+                    /** AsyncRetrieveContextsRequest query. */
+                    public query?: (google.cloud.aiplatform.v1beta1.IRagQuery|null);
+
+                    /** AsyncRetrieveContextsRequest tools. */
+                    public tools: google.cloud.aiplatform.v1beta1.ITool[];
+
+                    /**
+                     * Creates a new AsyncRetrieveContextsRequest instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns AsyncRetrieveContextsRequest instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsRequest): google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsRequest;
+
+                    /**
+                     * Encodes the specified AsyncRetrieveContextsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsRequest.verify|verify} messages.
+                     * @param message AsyncRetrieveContextsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified AsyncRetrieveContextsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsRequest.verify|verify} messages.
+                     * @param message AsyncRetrieveContextsRequest message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an AsyncRetrieveContextsRequest message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns AsyncRetrieveContextsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsRequest;
+
+                    /**
+                     * Decodes an AsyncRetrieveContextsRequest message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns AsyncRetrieveContextsRequest
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsRequest;
+
+                    /**
+                     * Verifies an AsyncRetrieveContextsRequest message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an AsyncRetrieveContextsRequest message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns AsyncRetrieveContextsRequest
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsRequest;
+
+                    /**
+                     * Creates a plain object from an AsyncRetrieveContextsRequest message. Also converts values to other types if specified.
+                     * @param message AsyncRetrieveContextsRequest
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this AsyncRetrieveContextsRequest to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for AsyncRetrieveContextsRequest
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
+                /** Properties of an AsyncRetrieveContextsResponse. */
+                interface IAsyncRetrieveContextsResponse {
+
+                    /** AsyncRetrieveContextsResponse contexts */
+                    contexts?: (google.cloud.aiplatform.v1beta1.IRagContexts|null);
+                }
+
+                /** Represents an AsyncRetrieveContextsResponse. */
+                class AsyncRetrieveContextsResponse implements IAsyncRetrieveContextsResponse {
+
+                    /**
+                     * Constructs a new AsyncRetrieveContextsResponse.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsResponse);
+
+                    /** AsyncRetrieveContextsResponse contexts. */
+                    public contexts?: (google.cloud.aiplatform.v1beta1.IRagContexts|null);
+
+                    /**
+                     * Creates a new AsyncRetrieveContextsResponse instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns AsyncRetrieveContextsResponse instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsResponse): google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsResponse;
+
+                    /**
+                     * Encodes the specified AsyncRetrieveContextsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsResponse.verify|verify} messages.
+                     * @param message AsyncRetrieveContextsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified AsyncRetrieveContextsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsResponse.verify|verify} messages.
+                     * @param message AsyncRetrieveContextsResponse message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsResponse, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an AsyncRetrieveContextsResponse message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns AsyncRetrieveContextsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsResponse;
+
+                    /**
+                     * Decodes an AsyncRetrieveContextsResponse message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns AsyncRetrieveContextsResponse
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsResponse;
+
+                    /**
+                     * Verifies an AsyncRetrieveContextsResponse message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an AsyncRetrieveContextsResponse message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns AsyncRetrieveContextsResponse
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsResponse;
+
+                    /**
+                     * Creates a plain object from an AsyncRetrieveContextsResponse message. Also converts values to other types if specified.
+                     * @param message AsyncRetrieveContextsResponse
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this AsyncRetrieveContextsResponse to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for AsyncRetrieveContextsResponse
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
+                /** Properties of an AsyncRetrieveContextsOperationMetadata. */
+                interface IAsyncRetrieveContextsOperationMetadata {
+
+                    /** AsyncRetrieveContextsOperationMetadata genericMetadata */
+                    genericMetadata?: (google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null);
+                }
+
+                /** Represents an AsyncRetrieveContextsOperationMetadata. */
+                class AsyncRetrieveContextsOperationMetadata implements IAsyncRetrieveContextsOperationMetadata {
+
+                    /**
+                     * Constructs a new AsyncRetrieveContextsOperationMetadata.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsOperationMetadata);
+
+                    /** AsyncRetrieveContextsOperationMetadata genericMetadata. */
+                    public genericMetadata?: (google.cloud.aiplatform.v1beta1.IGenericOperationMetadata|null);
+
+                    /**
+                     * Creates a new AsyncRetrieveContextsOperationMetadata instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns AsyncRetrieveContextsOperationMetadata instance
+                     */
+                    public static create(properties?: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsOperationMetadata): google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsOperationMetadata;
+
+                    /**
+                     * Encodes the specified AsyncRetrieveContextsOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsOperationMetadata.verify|verify} messages.
+                     * @param message AsyncRetrieveContextsOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified AsyncRetrieveContextsOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsOperationMetadata.verify|verify} messages.
+                     * @param message AsyncRetrieveContextsOperationMetadata message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: google.cloud.aiplatform.v1beta1.IAsyncRetrieveContextsOperationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes an AsyncRetrieveContextsOperationMetadata message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns AsyncRetrieveContextsOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsOperationMetadata;
+
+                    /**
+                     * Decodes an AsyncRetrieveContextsOperationMetadata message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns AsyncRetrieveContextsOperationMetadata
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsOperationMetadata;
+
+                    /**
+                     * Verifies an AsyncRetrieveContextsOperationMetadata message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates an AsyncRetrieveContextsOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns AsyncRetrieveContextsOperationMetadata
+                     */
+                    public static fromObject(object: { [k: string]: any }): google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsOperationMetadata;
+
+                    /**
+                     * Creates a plain object from an AsyncRetrieveContextsOperationMetadata message. Also converts values to other types if specified.
+                     * @param message AsyncRetrieveContextsOperationMetadata
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: google.cloud.aiplatform.v1beta1.AsyncRetrieveContextsOperationMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this AsyncRetrieveContextsOperationMetadata to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for AsyncRetrieveContextsOperationMetadata
                      * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
                      * @returns The default type url
                      */

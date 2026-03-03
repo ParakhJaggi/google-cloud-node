@@ -18000,6 +18000,102 @@
       }
     },
     {
+      "regionTag": "aiplatform_v1beta1_generated_VertexRagService_AskContexts_async",
+      "title": "DatasetService askContexts Sample",
+      "origin": "API_DEFINITION",
+      "description": " Agentic Retrieval Ask API for RAG.",
+      "canonical": true,
+      "file": "vertex_rag_service.ask_contexts.js",
+      "language": "JAVASCRIPT",
+      "segments": [
+        {
+          "start": 25,
+          "end": 65,
+          "type": "FULL"
+        }
+      ],
+      "clientMethod": {
+        "shortName": "AskContexts",
+        "fullName": "google.cloud.aiplatform.v1beta1.VertexRagService.AskContexts",
+        "async": true,
+        "parameters": [
+          {
+            "name": "parent",
+            "type": "TYPE_STRING"
+          },
+          {
+            "name": "query",
+            "type": ".google.cloud.aiplatform.v1beta1.RagQuery"
+          },
+          {
+            "name": "tools",
+            "type": "TYPE_MESSAGE[]"
+          }
+        ],
+        "resultType": ".google.cloud.aiplatform.v1beta1.AskContextsResponse",
+        "client": {
+          "shortName": "VertexRagServiceClient",
+          "fullName": "google.cloud.aiplatform.v1beta1.VertexRagServiceClient"
+        },
+        "method": {
+          "shortName": "AskContexts",
+          "fullName": "google.cloud.aiplatform.v1beta1.VertexRagService.AskContexts",
+          "service": {
+            "shortName": "VertexRagService",
+            "fullName": "google.cloud.aiplatform.v1beta1.VertexRagService"
+          }
+        }
+      }
+    },
+    {
+      "regionTag": "aiplatform_v1beta1_generated_VertexRagService_AsyncRetrieveContexts_async",
+      "title": "DatasetService asyncRetrieveContexts Sample",
+      "origin": "API_DEFINITION",
+      "description": " Asynchronous API to retrieves relevant contexts for a query.",
+      "canonical": true,
+      "file": "vertex_rag_service.async_retrieve_contexts.js",
+      "language": "JAVASCRIPT",
+      "segments": [
+        {
+          "start": 25,
+          "end": 66,
+          "type": "FULL"
+        }
+      ],
+      "clientMethod": {
+        "shortName": "AsyncRetrieveContexts",
+        "fullName": "google.cloud.aiplatform.v1beta1.VertexRagService.AsyncRetrieveContexts",
+        "async": true,
+        "parameters": [
+          {
+            "name": "parent",
+            "type": "TYPE_STRING"
+          },
+          {
+            "name": "query",
+            "type": ".google.cloud.aiplatform.v1beta1.RagQuery"
+          },
+          {
+            "name": "tools",
+            "type": "TYPE_MESSAGE[]"
+          }
+        ],
+        "resultType": ".google.longrunning.Operation",
+        "client": {
+          "shortName": "VertexRagServiceClient",
+          "fullName": "google.cloud.aiplatform.v1beta1.VertexRagServiceClient"
+        },
+        "method": {
+          "shortName": "AsyncRetrieveContexts",
+          "fullName": "google.cloud.aiplatform.v1beta1.VertexRagService.AsyncRetrieveContexts",
+          "service": {
+            "shortName": "VertexRagService",
+            "fullName": "google.cloud.aiplatform.v1beta1.VertexRagService"
+          }
+        }
+      }
+    },
+    {
       "regionTag": "aiplatform_v1beta1_generated_VizierService_CreateStudy_async",
       "title": "DatasetService createStudy Sample",
       "origin": "API_DEFINITION",
