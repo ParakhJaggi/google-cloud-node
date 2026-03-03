@@ -38571,6 +38571,54 @@
                               "(google.api.method_signature)": "parent,content,facts"
                             }
                           ]
+                        },
+                        "AskContexts": {
+                          "requestType": "AskContextsRequest",
+                          "responseType": "AskContextsResponse",
+                          "options": {
+                            "(google.api.http).post": "/v1/{parent=projects/*/locations/*}:askContexts",
+                            "(google.api.http).body": "*",
+                            "(google.api.method_signature)": "parent,query"
+                          },
+                          "parsedOptions": [
+                            {
+                              "(google.api.http)": {
+                                "post": "/v1/{parent=projects/*/locations/*}:askContexts",
+                                "body": "*"
+                              }
+                            },
+                            {
+                              "(google.api.method_signature)": "parent,query"
+                            }
+                          ]
+                        },
+                        "AsyncRetrieveContexts": {
+                          "requestType": "AsyncRetrieveContextsRequest",
+                          "responseType": "google.longrunning.Operation",
+                          "options": {
+                            "(google.api.http).post": "/v1/{parent=projects/*/locations/*}:asyncRetrieveContexts",
+                            "(google.api.http).body": "*",
+                            "(google.api.method_signature)": "parent,query",
+                            "(google.longrunning.operation_info).response_type": "AsyncRetrieveContextsResponse",
+                            "(google.longrunning.operation_info).metadata_type": "AsyncRetrieveContextsOperationMetadata"
+                          },
+                          "parsedOptions": [
+                            {
+                              "(google.api.http)": {
+                                "post": "/v1/{parent=projects/*/locations/*}:asyncRetrieveContexts",
+                                "body": "*"
+                              }
+                            },
+                            {
+                              "(google.api.method_signature)": "parent,query"
+                            },
+                            {
+                              "(google.longrunning.operation_info)": {
+                                "response_type": "AsyncRetrieveContextsResponse",
+                                "metadata_type": "AsyncRetrieveContextsOperationMetadata"
+                              }
+                            }
+                          ]
                         }
                       }
                     },
@@ -39022,6 +39070,88 @@
                           "options": {
                             "proto3_optional": true
                           }
+                        }
+                      }
+                    },
+                    "AskContextsRequest": {
+                      "fields": {
+                        "parent": {
+                          "type": "string",
+                          "id": 1,
+                          "options": {
+                            "(google.api.field_behavior)": "REQUIRED",
+                            "(google.api.resource_reference).type": "locations.googleapis.com/Location"
+                          }
+                        },
+                        "query": {
+                          "type": "RagQuery",
+                          "id": 2,
+                          "options": {
+                            "(google.api.field_behavior)": "REQUIRED"
+                          }
+                        },
+                        "tools": {
+                          "rule": "repeated",
+                          "type": "Tool",
+                          "id": 3,
+                          "options": {
+                            "(google.api.field_behavior)": "OPTIONAL"
+                          }
+                        }
+                      }
+                    },
+                    "AskContextsResponse": {
+                      "fields": {
+                        "response": {
+                          "type": "string",
+                          "id": 1
+                        },
+                        "contexts": {
+                          "type": "RagContexts",
+                          "id": 2
+                        }
+                      }
+                    },
+                    "AsyncRetrieveContextsRequest": {
+                      "fields": {
+                        "parent": {
+                          "type": "string",
+                          "id": 1,
+                          "options": {
+                            "(google.api.field_behavior)": "REQUIRED",
+                            "(google.api.resource_reference).type": "locations.googleapis.com/Location"
+                          }
+                        },
+                        "query": {
+                          "type": "RagQuery",
+                          "id": 2,
+                          "options": {
+                            "(google.api.field_behavior)": "REQUIRED"
+                          }
+                        },
+                        "tools": {
+                          "rule": "repeated",
+                          "type": "Tool",
+                          "id": 3,
+                          "options": {
+                            "(google.api.field_behavior)": "OPTIONAL"
+                          }
+                        }
+                      }
+                    },
+                    "AsyncRetrieveContextsResponse": {
+                      "fields": {
+                        "contexts": {
+                          "type": "RagContexts",
+                          "id": 1
+                        }
+                      }
+                    },
+                    "AsyncRetrieveContextsOperationMetadata": {
+                      "fields": {
+                        "genericMetadata": {
+                          "type": "GenericOperationMetadata",
+                          "id": 1
                         }
                       }
                     },

@@ -350584,6 +350584,72 @@
                          * @variation 2
                          */
     
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.VertexRagService|askContexts}.
+                         * @memberof google.cloud.aiplatform.v1.VertexRagService
+                         * @typedef AskContextsCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.cloud.aiplatform.v1.AskContextsResponse} [response] AskContextsResponse
+                         */
+    
+                        /**
+                         * Calls AskContexts.
+                         * @function askContexts
+                         * @memberof google.cloud.aiplatform.v1.VertexRagService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IAskContextsRequest} request AskContextsRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.VertexRagService.AskContextsCallback} callback Node-style callback called with the error, if any, and AskContextsResponse
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VertexRagService.prototype.askContexts = function askContexts(request, callback) {
+                            return this.rpcCall(askContexts, $root.google.cloud.aiplatform.v1.AskContextsRequest, $root.google.cloud.aiplatform.v1.AskContextsResponse, request, callback);
+                        }, "name", { value: "AskContexts" });
+    
+                        /**
+                         * Calls AskContexts.
+                         * @function askContexts
+                         * @memberof google.cloud.aiplatform.v1.VertexRagService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IAskContextsRequest} request AskContextsRequest message or plain object
+                         * @returns {Promise<google.cloud.aiplatform.v1.AskContextsResponse>} Promise
+                         * @variation 2
+                         */
+    
+                        /**
+                         * Callback as used by {@link google.cloud.aiplatform.v1.VertexRagService|asyncRetrieveContexts}.
+                         * @memberof google.cloud.aiplatform.v1.VertexRagService
+                         * @typedef AsyncRetrieveContextsCallback
+                         * @type {function}
+                         * @param {Error|null} error Error, if any
+                         * @param {google.longrunning.Operation} [response] Operation
+                         */
+    
+                        /**
+                         * Calls AsyncRetrieveContexts.
+                         * @function asyncRetrieveContexts
+                         * @memberof google.cloud.aiplatform.v1.VertexRagService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsRequest} request AsyncRetrieveContextsRequest message or plain object
+                         * @param {google.cloud.aiplatform.v1.VertexRagService.AsyncRetrieveContextsCallback} callback Node-style callback called with the error, if any, and Operation
+                         * @returns {undefined}
+                         * @variation 1
+                         */
+                        Object.defineProperty(VertexRagService.prototype.asyncRetrieveContexts = function asyncRetrieveContexts(request, callback) {
+                            return this.rpcCall(asyncRetrieveContexts, $root.google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest, $root.google.longrunning.Operation, request, callback);
+                        }, "name", { value: "AsyncRetrieveContexts" });
+    
+                        /**
+                         * Calls AsyncRetrieveContexts.
+                         * @function asyncRetrieveContexts
+                         * @memberof google.cloud.aiplatform.v1.VertexRagService
+                         * @instance
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsRequest} request AsyncRetrieveContextsRequest message or plain object
+                         * @returns {Promise<google.longrunning.Operation>} Promise
+                         * @variation 2
+                         */
+    
                         return VertexRagService;
                     })();
     
@@ -354751,6 +354817,1218 @@
                         };
     
                         return Claim;
+                    })();
+    
+                    v1.AskContextsRequest = (function() {
+    
+                        /**
+                         * Properties of an AskContextsRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IAskContextsRequest
+                         * @property {string|null} [parent] AskContextsRequest parent
+                         * @property {google.cloud.aiplatform.v1.IRagQuery|null} [query] AskContextsRequest query
+                         * @property {Array.<google.cloud.aiplatform.v1.ITool>|null} [tools] AskContextsRequest tools
+                         */
+    
+                        /**
+                         * Constructs a new AskContextsRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an AskContextsRequest.
+                         * @implements IAskContextsRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IAskContextsRequest=} [properties] Properties to set
+                         */
+                        function AskContextsRequest(properties) {
+                            this.tools = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * AskContextsRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1.AskContextsRequest
+                         * @instance
+                         */
+                        AskContextsRequest.prototype.parent = "";
+    
+                        /**
+                         * AskContextsRequest query.
+                         * @member {google.cloud.aiplatform.v1.IRagQuery|null|undefined} query
+                         * @memberof google.cloud.aiplatform.v1.AskContextsRequest
+                         * @instance
+                         */
+                        AskContextsRequest.prototype.query = null;
+    
+                        /**
+                         * AskContextsRequest tools.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITool>} tools
+                         * @memberof google.cloud.aiplatform.v1.AskContextsRequest
+                         * @instance
+                         */
+                        AskContextsRequest.prototype.tools = $util.emptyArray;
+    
+                        /**
+                         * Creates a new AskContextsRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.AskContextsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAskContextsRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.AskContextsRequest} AskContextsRequest instance
+                         */
+                        AskContextsRequest.create = function create(properties) {
+                            return new AskContextsRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified AskContextsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.AskContextsRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.AskContextsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAskContextsRequest} message AskContextsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AskContextsRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.query != null && Object.hasOwnProperty.call(message, "query"))
+                                $root.google.cloud.aiplatform.v1.RagQuery.encode(message.query, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            if (message.tools != null && message.tools.length)
+                                for (var i = 0; i < message.tools.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.Tool.encode(message.tools[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified AskContextsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.AskContextsRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.AskContextsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAskContextsRequest} message AskContextsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AskContextsRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an AskContextsRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.AskContextsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.AskContextsRequest} AskContextsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AskContextsRequest.decode = function decode(reader, length, error) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.AskContextsRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                if (tag === error)
+                                    break;
+                                switch (tag >>> 3) {
+                                case 1: {
+                                        message.parent = reader.string();
+                                        break;
+                                    }
+                                case 2: {
+                                        message.query = $root.google.cloud.aiplatform.v1.RagQuery.decode(reader, reader.uint32());
+                                        break;
+                                    }
+                                case 3: {
+                                        if (!(message.tools && message.tools.length))
+                                            message.tools = [];
+                                        message.tools.push($root.google.cloud.aiplatform.v1.Tool.decode(reader, reader.uint32()));
+                                        break;
+                                    }
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an AskContextsRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.AskContextsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.AskContextsRequest} AskContextsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AskContextsRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an AskContextsRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.AskContextsRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        AskContextsRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.query != null && message.hasOwnProperty("query")) {
+                                var error = $root.google.cloud.aiplatform.v1.RagQuery.verify(message.query);
+                                if (error)
+                                    return "query." + error;
+                            }
+                            if (message.tools != null && message.hasOwnProperty("tools")) {
+                                if (!Array.isArray(message.tools))
+                                    return "tools: array expected";
+                                for (var i = 0; i < message.tools.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.Tool.verify(message.tools[i]);
+                                    if (error)
+                                        return "tools." + error;
+                                }
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an AskContextsRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.AskContextsRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.AskContextsRequest} AskContextsRequest
+                         */
+                        AskContextsRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.AskContextsRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.AskContextsRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.query != null) {
+                                if (typeof object.query !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.AskContextsRequest.query: object expected");
+                                message.query = $root.google.cloud.aiplatform.v1.RagQuery.fromObject(object.query);
+                            }
+                            if (object.tools) {
+                                if (!Array.isArray(object.tools))
+                                    throw TypeError(".google.cloud.aiplatform.v1.AskContextsRequest.tools: array expected");
+                                message.tools = [];
+                                for (var i = 0; i < object.tools.length; ++i) {
+                                    if (typeof object.tools[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.AskContextsRequest.tools: object expected");
+                                    message.tools[i] = $root.google.cloud.aiplatform.v1.Tool.fromObject(object.tools[i]);
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an AskContextsRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.AskContextsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.AskContextsRequest} message AskContextsRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        AskContextsRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.tools = [];
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.query = null;
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.query != null && message.hasOwnProperty("query"))
+                                object.query = $root.google.cloud.aiplatform.v1.RagQuery.toObject(message.query, options);
+                            if (message.tools && message.tools.length) {
+                                object.tools = [];
+                                for (var j = 0; j < message.tools.length; ++j)
+                                    object.tools[j] = $root.google.cloud.aiplatform.v1.Tool.toObject(message.tools[j], options);
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this AskContextsRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.AskContextsRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        AskContextsRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        /**
+                         * Gets the default type url for AskContextsRequest
+                         * @function getTypeUrl
+                         * @memberof google.cloud.aiplatform.v1.AskContextsRequest
+                         * @static
+                         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                         * @returns {string} The default type url
+                         */
+                        AskContextsRequest.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                            if (typeUrlPrefix === undefined) {
+                                typeUrlPrefix = "type.googleapis.com";
+                            }
+                            return typeUrlPrefix + "/google.cloud.aiplatform.v1.AskContextsRequest";
+                        };
+    
+                        return AskContextsRequest;
+                    })();
+    
+                    v1.AskContextsResponse = (function() {
+    
+                        /**
+                         * Properties of an AskContextsResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IAskContextsResponse
+                         * @property {string|null} [response] AskContextsResponse response
+                         * @property {google.cloud.aiplatform.v1.IRagContexts|null} [contexts] AskContextsResponse contexts
+                         */
+    
+                        /**
+                         * Constructs a new AskContextsResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an AskContextsResponse.
+                         * @implements IAskContextsResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IAskContextsResponse=} [properties] Properties to set
+                         */
+                        function AskContextsResponse(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * AskContextsResponse response.
+                         * @member {string} response
+                         * @memberof google.cloud.aiplatform.v1.AskContextsResponse
+                         * @instance
+                         */
+                        AskContextsResponse.prototype.response = "";
+    
+                        /**
+                         * AskContextsResponse contexts.
+                         * @member {google.cloud.aiplatform.v1.IRagContexts|null|undefined} contexts
+                         * @memberof google.cloud.aiplatform.v1.AskContextsResponse
+                         * @instance
+                         */
+                        AskContextsResponse.prototype.contexts = null;
+    
+                        /**
+                         * Creates a new AskContextsResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.AskContextsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAskContextsResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.AskContextsResponse} AskContextsResponse instance
+                         */
+                        AskContextsResponse.create = function create(properties) {
+                            return new AskContextsResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified AskContextsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.AskContextsResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.AskContextsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAskContextsResponse} message AskContextsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AskContextsResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.response != null && Object.hasOwnProperty.call(message, "response"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.response);
+                            if (message.contexts != null && Object.hasOwnProperty.call(message, "contexts"))
+                                $root.google.cloud.aiplatform.v1.RagContexts.encode(message.contexts, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified AskContextsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.AskContextsResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.AskContextsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAskContextsResponse} message AskContextsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AskContextsResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an AskContextsResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.AskContextsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.AskContextsResponse} AskContextsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AskContextsResponse.decode = function decode(reader, length, error) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.AskContextsResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                if (tag === error)
+                                    break;
+                                switch (tag >>> 3) {
+                                case 1: {
+                                        message.response = reader.string();
+                                        break;
+                                    }
+                                case 2: {
+                                        message.contexts = $root.google.cloud.aiplatform.v1.RagContexts.decode(reader, reader.uint32());
+                                        break;
+                                    }
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an AskContextsResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.AskContextsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.AskContextsResponse} AskContextsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AskContextsResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an AskContextsResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.AskContextsResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        AskContextsResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.response != null && message.hasOwnProperty("response"))
+                                if (!$util.isString(message.response))
+                                    return "response: string expected";
+                            if (message.contexts != null && message.hasOwnProperty("contexts")) {
+                                var error = $root.google.cloud.aiplatform.v1.RagContexts.verify(message.contexts);
+                                if (error)
+                                    return "contexts." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an AskContextsResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.AskContextsResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.AskContextsResponse} AskContextsResponse
+                         */
+                        AskContextsResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.AskContextsResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.AskContextsResponse();
+                            if (object.response != null)
+                                message.response = String(object.response);
+                            if (object.contexts != null) {
+                                if (typeof object.contexts !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.AskContextsResponse.contexts: object expected");
+                                message.contexts = $root.google.cloud.aiplatform.v1.RagContexts.fromObject(object.contexts);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an AskContextsResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.AskContextsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.AskContextsResponse} message AskContextsResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        AskContextsResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults) {
+                                object.response = "";
+                                object.contexts = null;
+                            }
+                            if (message.response != null && message.hasOwnProperty("response"))
+                                object.response = message.response;
+                            if (message.contexts != null && message.hasOwnProperty("contexts"))
+                                object.contexts = $root.google.cloud.aiplatform.v1.RagContexts.toObject(message.contexts, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this AskContextsResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.AskContextsResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        AskContextsResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        /**
+                         * Gets the default type url for AskContextsResponse
+                         * @function getTypeUrl
+                         * @memberof google.cloud.aiplatform.v1.AskContextsResponse
+                         * @static
+                         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                         * @returns {string} The default type url
+                         */
+                        AskContextsResponse.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                            if (typeUrlPrefix === undefined) {
+                                typeUrlPrefix = "type.googleapis.com";
+                            }
+                            return typeUrlPrefix + "/google.cloud.aiplatform.v1.AskContextsResponse";
+                        };
+    
+                        return AskContextsResponse;
+                    })();
+    
+                    v1.AsyncRetrieveContextsRequest = (function() {
+    
+                        /**
+                         * Properties of an AsyncRetrieveContextsRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IAsyncRetrieveContextsRequest
+                         * @property {string|null} [parent] AsyncRetrieveContextsRequest parent
+                         * @property {google.cloud.aiplatform.v1.IRagQuery|null} [query] AsyncRetrieveContextsRequest query
+                         * @property {Array.<google.cloud.aiplatform.v1.ITool>|null} [tools] AsyncRetrieveContextsRequest tools
+                         */
+    
+                        /**
+                         * Constructs a new AsyncRetrieveContextsRequest.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an AsyncRetrieveContextsRequest.
+                         * @implements IAsyncRetrieveContextsRequest
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsRequest=} [properties] Properties to set
+                         */
+                        function AsyncRetrieveContextsRequest(properties) {
+                            this.tools = [];
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * AsyncRetrieveContextsRequest parent.
+                         * @member {string} parent
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest
+                         * @instance
+                         */
+                        AsyncRetrieveContextsRequest.prototype.parent = "";
+    
+                        /**
+                         * AsyncRetrieveContextsRequest query.
+                         * @member {google.cloud.aiplatform.v1.IRagQuery|null|undefined} query
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest
+                         * @instance
+                         */
+                        AsyncRetrieveContextsRequest.prototype.query = null;
+    
+                        /**
+                         * AsyncRetrieveContextsRequest tools.
+                         * @member {Array.<google.cloud.aiplatform.v1.ITool>} tools
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest
+                         * @instance
+                         */
+                        AsyncRetrieveContextsRequest.prototype.tools = $util.emptyArray;
+    
+                        /**
+                         * Creates a new AsyncRetrieveContextsRequest instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsRequest=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest} AsyncRetrieveContextsRequest instance
+                         */
+                        AsyncRetrieveContextsRequest.create = function create(properties) {
+                            return new AsyncRetrieveContextsRequest(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified AsyncRetrieveContextsRequest message. Does not implicitly {@link google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsRequest} message AsyncRetrieveContextsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AsyncRetrieveContextsRequest.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.parent != null && Object.hasOwnProperty.call(message, "parent"))
+                                writer.uint32(/* id 1, wireType 2 =*/10).string(message.parent);
+                            if (message.query != null && Object.hasOwnProperty.call(message, "query"))
+                                $root.google.cloud.aiplatform.v1.RagQuery.encode(message.query, writer.uint32(/* id 2, wireType 2 =*/18).fork()).ldelim();
+                            if (message.tools != null && message.tools.length)
+                                for (var i = 0; i < message.tools.length; ++i)
+                                    $root.google.cloud.aiplatform.v1.Tool.encode(message.tools[i], writer.uint32(/* id 3, wireType 2 =*/26).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified AsyncRetrieveContextsRequest message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsRequest} message AsyncRetrieveContextsRequest message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AsyncRetrieveContextsRequest.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an AsyncRetrieveContextsRequest message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest} AsyncRetrieveContextsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AsyncRetrieveContextsRequest.decode = function decode(reader, length, error) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                if (tag === error)
+                                    break;
+                                switch (tag >>> 3) {
+                                case 1: {
+                                        message.parent = reader.string();
+                                        break;
+                                    }
+                                case 2: {
+                                        message.query = $root.google.cloud.aiplatform.v1.RagQuery.decode(reader, reader.uint32());
+                                        break;
+                                    }
+                                case 3: {
+                                        if (!(message.tools && message.tools.length))
+                                            message.tools = [];
+                                        message.tools.push($root.google.cloud.aiplatform.v1.Tool.decode(reader, reader.uint32()));
+                                        break;
+                                    }
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an AsyncRetrieveContextsRequest message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest} AsyncRetrieveContextsRequest
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AsyncRetrieveContextsRequest.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an AsyncRetrieveContextsRequest message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        AsyncRetrieveContextsRequest.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                if (!$util.isString(message.parent))
+                                    return "parent: string expected";
+                            if (message.query != null && message.hasOwnProperty("query")) {
+                                var error = $root.google.cloud.aiplatform.v1.RagQuery.verify(message.query);
+                                if (error)
+                                    return "query." + error;
+                            }
+                            if (message.tools != null && message.hasOwnProperty("tools")) {
+                                if (!Array.isArray(message.tools))
+                                    return "tools: array expected";
+                                for (var i = 0; i < message.tools.length; ++i) {
+                                    var error = $root.google.cloud.aiplatform.v1.Tool.verify(message.tools[i]);
+                                    if (error)
+                                        return "tools." + error;
+                                }
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an AsyncRetrieveContextsRequest message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest} AsyncRetrieveContextsRequest
+                         */
+                        AsyncRetrieveContextsRequest.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest();
+                            if (object.parent != null)
+                                message.parent = String(object.parent);
+                            if (object.query != null) {
+                                if (typeof object.query !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest.query: object expected");
+                                message.query = $root.google.cloud.aiplatform.v1.RagQuery.fromObject(object.query);
+                            }
+                            if (object.tools) {
+                                if (!Array.isArray(object.tools))
+                                    throw TypeError(".google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest.tools: array expected");
+                                message.tools = [];
+                                for (var i = 0; i < object.tools.length; ++i) {
+                                    if (typeof object.tools[i] !== "object")
+                                        throw TypeError(".google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest.tools: object expected");
+                                    message.tools[i] = $root.google.cloud.aiplatform.v1.Tool.fromObject(object.tools[i]);
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an AsyncRetrieveContextsRequest message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest} message AsyncRetrieveContextsRequest
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        AsyncRetrieveContextsRequest.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.arrays || options.defaults)
+                                object.tools = [];
+                            if (options.defaults) {
+                                object.parent = "";
+                                object.query = null;
+                            }
+                            if (message.parent != null && message.hasOwnProperty("parent"))
+                                object.parent = message.parent;
+                            if (message.query != null && message.hasOwnProperty("query"))
+                                object.query = $root.google.cloud.aiplatform.v1.RagQuery.toObject(message.query, options);
+                            if (message.tools && message.tools.length) {
+                                object.tools = [];
+                                for (var j = 0; j < message.tools.length; ++j)
+                                    object.tools[j] = $root.google.cloud.aiplatform.v1.Tool.toObject(message.tools[j], options);
+                            }
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this AsyncRetrieveContextsRequest to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        AsyncRetrieveContextsRequest.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        /**
+                         * Gets the default type url for AsyncRetrieveContextsRequest
+                         * @function getTypeUrl
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest
+                         * @static
+                         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                         * @returns {string} The default type url
+                         */
+                        AsyncRetrieveContextsRequest.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                            if (typeUrlPrefix === undefined) {
+                                typeUrlPrefix = "type.googleapis.com";
+                            }
+                            return typeUrlPrefix + "/google.cloud.aiplatform.v1.AsyncRetrieveContextsRequest";
+                        };
+    
+                        return AsyncRetrieveContextsRequest;
+                    })();
+    
+                    v1.AsyncRetrieveContextsResponse = (function() {
+    
+                        /**
+                         * Properties of an AsyncRetrieveContextsResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IAsyncRetrieveContextsResponse
+                         * @property {google.cloud.aiplatform.v1.IRagContexts|null} [contexts] AsyncRetrieveContextsResponse contexts
+                         */
+    
+                        /**
+                         * Constructs a new AsyncRetrieveContextsResponse.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an AsyncRetrieveContextsResponse.
+                         * @implements IAsyncRetrieveContextsResponse
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsResponse=} [properties] Properties to set
+                         */
+                        function AsyncRetrieveContextsResponse(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * AsyncRetrieveContextsResponse contexts.
+                         * @member {google.cloud.aiplatform.v1.IRagContexts|null|undefined} contexts
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse
+                         * @instance
+                         */
+                        AsyncRetrieveContextsResponse.prototype.contexts = null;
+    
+                        /**
+                         * Creates a new AsyncRetrieveContextsResponse instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsResponse=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse} AsyncRetrieveContextsResponse instance
+                         */
+                        AsyncRetrieveContextsResponse.create = function create(properties) {
+                            return new AsyncRetrieveContextsResponse(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified AsyncRetrieveContextsResponse message. Does not implicitly {@link google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsResponse} message AsyncRetrieveContextsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AsyncRetrieveContextsResponse.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.contexts != null && Object.hasOwnProperty.call(message, "contexts"))
+                                $root.google.cloud.aiplatform.v1.RagContexts.encode(message.contexts, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified AsyncRetrieveContextsResponse message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsResponse} message AsyncRetrieveContextsResponse message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AsyncRetrieveContextsResponse.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an AsyncRetrieveContextsResponse message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse} AsyncRetrieveContextsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AsyncRetrieveContextsResponse.decode = function decode(reader, length, error) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                if (tag === error)
+                                    break;
+                                switch (tag >>> 3) {
+                                case 1: {
+                                        message.contexts = $root.google.cloud.aiplatform.v1.RagContexts.decode(reader, reader.uint32());
+                                        break;
+                                    }
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an AsyncRetrieveContextsResponse message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse} AsyncRetrieveContextsResponse
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AsyncRetrieveContextsResponse.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an AsyncRetrieveContextsResponse message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        AsyncRetrieveContextsResponse.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.contexts != null && message.hasOwnProperty("contexts")) {
+                                var error = $root.google.cloud.aiplatform.v1.RagContexts.verify(message.contexts);
+                                if (error)
+                                    return "contexts." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an AsyncRetrieveContextsResponse message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse} AsyncRetrieveContextsResponse
+                         */
+                        AsyncRetrieveContextsResponse.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse();
+                            if (object.contexts != null) {
+                                if (typeof object.contexts !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse.contexts: object expected");
+                                message.contexts = $root.google.cloud.aiplatform.v1.RagContexts.fromObject(object.contexts);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an AsyncRetrieveContextsResponse message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse} message AsyncRetrieveContextsResponse
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        AsyncRetrieveContextsResponse.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.contexts = null;
+                            if (message.contexts != null && message.hasOwnProperty("contexts"))
+                                object.contexts = $root.google.cloud.aiplatform.v1.RagContexts.toObject(message.contexts, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this AsyncRetrieveContextsResponse to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        AsyncRetrieveContextsResponse.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        /**
+                         * Gets the default type url for AsyncRetrieveContextsResponse
+                         * @function getTypeUrl
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse
+                         * @static
+                         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                         * @returns {string} The default type url
+                         */
+                        AsyncRetrieveContextsResponse.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                            if (typeUrlPrefix === undefined) {
+                                typeUrlPrefix = "type.googleapis.com";
+                            }
+                            return typeUrlPrefix + "/google.cloud.aiplatform.v1.AsyncRetrieveContextsResponse";
+                        };
+    
+                        return AsyncRetrieveContextsResponse;
+                    })();
+    
+                    v1.AsyncRetrieveContextsOperationMetadata = (function() {
+    
+                        /**
+                         * Properties of an AsyncRetrieveContextsOperationMetadata.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @interface IAsyncRetrieveContextsOperationMetadata
+                         * @property {google.cloud.aiplatform.v1.IGenericOperationMetadata|null} [genericMetadata] AsyncRetrieveContextsOperationMetadata genericMetadata
+                         */
+    
+                        /**
+                         * Constructs a new AsyncRetrieveContextsOperationMetadata.
+                         * @memberof google.cloud.aiplatform.v1
+                         * @classdesc Represents an AsyncRetrieveContextsOperationMetadata.
+                         * @implements IAsyncRetrieveContextsOperationMetadata
+                         * @constructor
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsOperationMetadata=} [properties] Properties to set
+                         */
+                        function AsyncRetrieveContextsOperationMetadata(properties) {
+                            if (properties)
+                                for (var keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                                    if (properties[keys[i]] != null)
+                                        this[keys[i]] = properties[keys[i]];
+                        }
+    
+                        /**
+                         * AsyncRetrieveContextsOperationMetadata genericMetadata.
+                         * @member {google.cloud.aiplatform.v1.IGenericOperationMetadata|null|undefined} genericMetadata
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata
+                         * @instance
+                         */
+                        AsyncRetrieveContextsOperationMetadata.prototype.genericMetadata = null;
+    
+                        /**
+                         * Creates a new AsyncRetrieveContextsOperationMetadata instance using the specified properties.
+                         * @function create
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsOperationMetadata=} [properties] Properties to set
+                         * @returns {google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata} AsyncRetrieveContextsOperationMetadata instance
+                         */
+                        AsyncRetrieveContextsOperationMetadata.create = function create(properties) {
+                            return new AsyncRetrieveContextsOperationMetadata(properties);
+                        };
+    
+                        /**
+                         * Encodes the specified AsyncRetrieveContextsOperationMetadata message. Does not implicitly {@link google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata.verify|verify} messages.
+                         * @function encode
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsOperationMetadata} message AsyncRetrieveContextsOperationMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AsyncRetrieveContextsOperationMetadata.encode = function encode(message, writer) {
+                            if (!writer)
+                                writer = $Writer.create();
+                            if (message.genericMetadata != null && Object.hasOwnProperty.call(message, "genericMetadata"))
+                                $root.google.cloud.aiplatform.v1.GenericOperationMetadata.encode(message.genericMetadata, writer.uint32(/* id 1, wireType 2 =*/10).fork()).ldelim();
+                            return writer;
+                        };
+    
+                        /**
+                         * Encodes the specified AsyncRetrieveContextsOperationMetadata message, length delimited. Does not implicitly {@link google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata.verify|verify} messages.
+                         * @function encodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.IAsyncRetrieveContextsOperationMetadata} message AsyncRetrieveContextsOperationMetadata message or plain object to encode
+                         * @param {$protobuf.Writer} [writer] Writer to encode to
+                         * @returns {$protobuf.Writer} Writer
+                         */
+                        AsyncRetrieveContextsOperationMetadata.encodeDelimited = function encodeDelimited(message, writer) {
+                            return this.encode(message, writer).ldelim();
+                        };
+    
+                        /**
+                         * Decodes an AsyncRetrieveContextsOperationMetadata message from the specified reader or buffer.
+                         * @function decode
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @param {number} [length] Message length if known beforehand
+                         * @returns {google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata} AsyncRetrieveContextsOperationMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AsyncRetrieveContextsOperationMetadata.decode = function decode(reader, length, error) {
+                            if (!(reader instanceof $Reader))
+                                reader = $Reader.create(reader);
+                            var end = length === undefined ? reader.len : reader.pos + length, message = new $root.google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata();
+                            while (reader.pos < end) {
+                                var tag = reader.uint32();
+                                if (tag === error)
+                                    break;
+                                switch (tag >>> 3) {
+                                case 1: {
+                                        message.genericMetadata = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.decode(reader, reader.uint32());
+                                        break;
+                                    }
+                                default:
+                                    reader.skipType(tag & 7);
+                                    break;
+                                }
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Decodes an AsyncRetrieveContextsOperationMetadata message from the specified reader or buffer, length delimited.
+                         * @function decodeDelimited
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata
+                         * @static
+                         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                         * @returns {google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata} AsyncRetrieveContextsOperationMetadata
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        AsyncRetrieveContextsOperationMetadata.decodeDelimited = function decodeDelimited(reader) {
+                            if (!(reader instanceof $Reader))
+                                reader = new $Reader(reader);
+                            return this.decode(reader, reader.uint32());
+                        };
+    
+                        /**
+                         * Verifies an AsyncRetrieveContextsOperationMetadata message.
+                         * @function verify
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata
+                         * @static
+                         * @param {Object.<string,*>} message Plain object to verify
+                         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                         */
+                        AsyncRetrieveContextsOperationMetadata.verify = function verify(message) {
+                            if (typeof message !== "object" || message === null)
+                                return "object expected";
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata")) {
+                                var error = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.verify(message.genericMetadata);
+                                if (error)
+                                    return "genericMetadata." + error;
+                            }
+                            return null;
+                        };
+    
+                        /**
+                         * Creates an AsyncRetrieveContextsOperationMetadata message from a plain object. Also converts values to their respective internal types.
+                         * @function fromObject
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata
+                         * @static
+                         * @param {Object.<string,*>} object Plain object
+                         * @returns {google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata} AsyncRetrieveContextsOperationMetadata
+                         */
+                        AsyncRetrieveContextsOperationMetadata.fromObject = function fromObject(object) {
+                            if (object instanceof $root.google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata)
+                                return object;
+                            var message = new $root.google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata();
+                            if (object.genericMetadata != null) {
+                                if (typeof object.genericMetadata !== "object")
+                                    throw TypeError(".google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata.genericMetadata: object expected");
+                                message.genericMetadata = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.fromObject(object.genericMetadata);
+                            }
+                            return message;
+                        };
+    
+                        /**
+                         * Creates a plain object from an AsyncRetrieveContextsOperationMetadata message. Also converts values to other types if specified.
+                         * @function toObject
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata
+                         * @static
+                         * @param {google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata} message AsyncRetrieveContextsOperationMetadata
+                         * @param {$protobuf.IConversionOptions} [options] Conversion options
+                         * @returns {Object.<string,*>} Plain object
+                         */
+                        AsyncRetrieveContextsOperationMetadata.toObject = function toObject(message, options) {
+                            if (!options)
+                                options = {};
+                            var object = {};
+                            if (options.defaults)
+                                object.genericMetadata = null;
+                            if (message.genericMetadata != null && message.hasOwnProperty("genericMetadata"))
+                                object.genericMetadata = $root.google.cloud.aiplatform.v1.GenericOperationMetadata.toObject(message.genericMetadata, options);
+                            return object;
+                        };
+    
+                        /**
+                         * Converts this AsyncRetrieveContextsOperationMetadata to JSON.
+                         * @function toJSON
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata
+                         * @instance
+                         * @returns {Object.<string,*>} JSON object
+                         */
+                        AsyncRetrieveContextsOperationMetadata.prototype.toJSON = function toJSON() {
+                            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+                        };
+    
+                        /**
+                         * Gets the default type url for AsyncRetrieveContextsOperationMetadata
+                         * @function getTypeUrl
+                         * @memberof google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata
+                         * @static
+                         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                         * @returns {string} The default type url
+                         */
+                        AsyncRetrieveContextsOperationMetadata.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+                            if (typeUrlPrefix === undefined) {
+                                typeUrlPrefix = "type.googleapis.com";
+                            }
+                            return typeUrlPrefix + "/google.cloud.aiplatform.v1.AsyncRetrieveContextsOperationMetadata";
+                        };
+    
+                        return AsyncRetrieveContextsOperationMetadata;
                     })();
     
                     v1.VizierService = (function() {
