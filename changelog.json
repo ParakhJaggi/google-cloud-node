@@ -5,6 +5,126 @@
       "changes": [
         {
           "type": "feat",
+          "sha": "345bf5dc9d48027193f2af5951ca61d5b2936f4f",
+          "message": "[ces] update public libraries for CES v1beta",
+          "issues": [
+            "7356"
+          ]
+        }
+      ],
+      "version": "0.2.0",
+      "language": "JAVASCRIPT",
+      "artifactName": "@google-cloud/ces",
+      "id": "87e82eb9-a09f-47d7-a2f7-e7b13e3634c8",
+      "createTime": "2026-03-05T15:54:55.566Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "ba6ce501fab130287af546a2c9da1368cb9d3b5c",
+          "message": "[vectorsearch] Removed field DenseScannParams from SearchHint",
+          "issues": [
+            "7312"
+          ],
+          "breakingChangeNote": "[vectorsearch] Removed field DenseScannParams from SearchHint ([#7312](https://github.com/googleapis/google-cloud-node/issues/7312))"
+        },
+        {
+          "type": "fix",
+          "sha": "ba6ce501fab130287af546a2c9da1368cb9d3b5c",
+          "message": "Removed obsolete message `VertexRanker`",
+          "issues": [],
+          "breakingChangeNote": "Removed obsolete message `VertexRanker`"
+        },
+        {
+          "type": "feat",
+          "sha": "ba6ce501fab130287af546a2c9da1368cb9d3b5c",
+          "message": "Added index and search configuration management",
+          "issues": []
+        },
+        {
+          "type": "fix",
+          "sha": "ba6ce501fab130287af546a2c9da1368cb9d3b5c",
+          "message": "[vectorsearch] Removed obsolete field `vertex` from message `.google.cloud.vectorsearch.v1.Ranker`",
+          "issues": [],
+          "breakingChangeNote": "[vectorsearch] Removed obsolete field `vertex` from message `.google.cloud.vectorsearch.v1.Ranker`"
+        },
+        {
+          "type": "fix",
+          "sha": "ba6ce501fab130287af546a2c9da1368cb9d3b5c",
+          "message": "Removed obsolete message `VertexRanker`",
+          "issues": [],
+          "breakingChangeNote": "Removed obsolete message `VertexRanker`"
+        },
+        {
+          "type": "fix",
+          "sha": "ba6ce501fab130287af546a2c9da1368cb9d3b5c",
+          "message": "[vectorsearch] Removed obsolete field `vertex` from message `.google.cloud.vectorsearch.v1.Ranker`",
+          "issues": [],
+          "breakingChangeNote": "[vectorsearch] Removed obsolete field `vertex` from message `.google.cloud.vectorsearch.v1.Ranker`"
+        }
+      ],
+      "version": "0.4.0",
+      "language": "JAVASCRIPT",
+      "artifactName": "@google-cloud/vectorsearch",
+      "id": "13ce5136-b401-46e4-81b1-f903c5634275",
+      "createTime": "2026-03-05T15:54:55.534Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "bdd6c7ac2f1e00c2e175a894c4f20e1b4364881d",
+          "message": "[documentai] Added a field for enabling image and table annotation for layout parser processor",
+          "issues": [
+            "7318"
+          ]
+        }
+      ],
+      "version": "9.6.0",
+      "language": "JAVASCRIPT",
+      "artifactName": "@google-cloud/documentai",
+      "id": "85d87ea2-79cb-44f4-a503-84716db596f7",
+      "createTime": "2026-03-05T15:54:55.507Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "dc04e0c2073ff7155b0f55342d8e9954c30cd173",
+          "message": "[compute] Update Compute Engine v1 API to revision 20260213",
+          "issues": [
+            "7320"
+          ]
+        }
+      ],
+      "version": "6.9.0",
+      "language": "JAVASCRIPT",
+      "artifactName": "@google-cloud/compute",
+      "id": "b16153aa-929f-4078-9501-8ff268e20da5",
+      "createTime": "2026-03-05T15:54:55.478Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "a74e547ff722d19a3e50adf06bef03f46231daef",
+          "message": "[alloydb] Add a new field to support Dataplex integration configuration",
+          "issues": [
+            "7322"
+          ]
+        }
+      ],
+      "version": "2.5.0",
+      "language": "JAVASCRIPT",
+      "artifactName": "@google-cloud/alloydb",
+      "id": "6e522105-6a62-4171-a391-1d8d8b57a013",
+      "createTime": "2026-03-05T15:54:55.448Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
           "sha": "7eb5628e05f7592c7c3857035f82e9f44d8d4ef4",
           "message": "[contentwarehouse] Added a field for enabling image and table annotation for layout parser processor",
           "issues": [
@@ -68702,5 +68822,5 @@
       "createTime": "2023-01-28T04:18:24.718Z"
     }
   ],
-  "updateTime": "2026-03-04T19:33:12.038Z"
+  "updateTime": "2026-03-05T15:54:55.566Z"
 }
